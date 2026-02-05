@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>weather app</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        h1{
+            color:rgb(130, 50, 4);
+            text-align:center;
+        }
+        .main_container{
+            width:60%;
+            height:500px;
+            box-shadow:0px 0px 18px lightcoral;
+            margin:auto;
+            padding:10px;
+            background:linear-gradient(rgb(98, 108, 212),rgba(235, 163, 30, 0.723),rgba(7, 185, 128, 0.547),rgb(5, 155, 120)) ;
+        position:relative;
+        }
+        .search{
+            width:55%;
+            margin:50px auto;
+            display:flex;
+            border-radius:10px 0px 0px 10px;
+        }
+        .search input[type="search"]
+        {
+            padding:10px;
+            font-size: 18px;
+            width:100%;
+            border-radius:10px;
+            border:1px solid grey;
+            border-radius:10px 0px 0px 10px;
+        }
+        .search .fa-search{
+            padding:10px;
+            font-size:30px;
+            border:1px solid grey;
+            border-radius:0px 10px 10px 0px;
+            background:rgb(206, 146, 17);
+            color:white;
+        }
+        .cloud_image{
+            height:150px;
+            width:150px;
+            margin:auto;
+        }
+        .cloud_image img{
+            height:100%;
+            width:100%;
+        }
+        .temperature{
+            margin:auto;
+            width:20%;
+            font-size:28px;
+            position:absolute;
+            right:50%;
+            left:50%;
+            top:55%;
+            bottom: 25%;
+            
+        }
+        .templates{
+            height:auto;
+            display:flex;
+            justify-content:center;
+            
+        }
+        .templates div{
+            padding: 10px;
+            height: 100px;
+            width: 200px;
+            border-radius: 15px;
+            margin: 24px;
+            text-align: center;
+            line-height: 100px;
+            font-size:24px;
+            color:indigo;
+            font-family: arial;
+            background:linear-gradient(rgb(5, 155, 120),rgba(125, 147, 216, 0.54),rgb(194, 196, 58)) ;                                                                   
+           
+        }
+/*mobile response*/
+@media(max-width:550px)
+{
+    .search{
+        width:98%;
+        font-size:16px;
+    }
+    .templates{
+        display:block;
+    }
+    .templates div{
+        display:block;
+    }
+}
+    </style>
+</head>
+<body>  
+    <h1>WEATHER APP</h1>
+<div class="main_container">
+    <div class="search">
+        <input type="search" class="searchInput" placeholder="search....">
+        <div class="fa fa-search"></div>
+        </div>
+        <div class="cloud_image">
+            <img src="images/cloud1.png"alt="">
+        </div>
+        <div class="temperature">32<sup>0</sup>c</div>
+        <div class="templates">
+            <div class="humidity">10%</div>
+            <div class="windspeed">32km/sec</div>
+        </div>
+    </div>
+    <script>
+        var searchResult=document.querySelector(".searchInput");
+        var searchIcon=document.querySelector(".fa-search");
+        var temperature=document.querySelector(".temperature");
+
+        var humidity=document.querySelector(".humidity");
+        var windspeed=document.querySelector(".windspeed");
+         var images=document.querySelector(".img-icon");
+
+          searchIcon.addEventListener("click",()=>{
+            weatherReport(searchResult.value);
+         });
+         var url="https://api.openweathermap.org/data/2.5/weather?q=";
+         var key="c98973448ba56dab359e2a42f9926eb8";
+         function weatherReport(city){
+            fetch(url+`${city}&appid=${key}&units=metric`).then(res=>res.json())
+        .then(data=>{
+            console.log(data);
+            temperature.innerHTML=`${Math.round(data.main.temp)}<sup>0</sup>c`;
+           humidity.innerText=data.main.humidity+"%";
+           windspeed.innerText=data.wind.speed+"km/hour";
+           if(data.weather[0].desription=="clearsky"){
+            images.src="image/cloud1.png";
+           }   
+        });
+    }
+    </script>
+</html>
